@@ -1,0 +1,28 @@
+name: java-demo-proj1
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  java-demo-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Maven build and package
+        run: mvn clean package
+
+      - name: Deploy the application
+        run: |
+          echo "Successfully deployed"
+        
